@@ -3,9 +3,7 @@ import { AppModule } from './app.module.js';
 import { configureApp } from './configure-app.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    cors: true,
-  });
+  const app = await NestFactory.create(AppModule);
   await configureApp(app);
   await app.listen(process.env.PORT ?? 3000);
 }

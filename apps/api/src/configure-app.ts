@@ -7,6 +7,13 @@ export async function configureApp(app: INestApplication) {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.setGlobalPrefix('api');
 
+  // credentials:true (not `cors:true`) so the browser sends/stores the session
+  // cookie. Must name a specific origin — `*` is not allowed with credentials.
+  app.enableCors({
+    origin: process.env.WEB_ORIGIN ?? 'http://localhost:3001',
+    credentials: true,
+  });
+
   const sessionSecret = process.env.SESSION_SECRET;
   if (!sessionSecret) {
     throw new Error('SESSION_SECRET is not set');
